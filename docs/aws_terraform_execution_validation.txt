@@ -1,0 +1,22 @@
+================================================================================
+cap02-fintech-java-microservices — METHOD 2: AWS EKS 1.31 RUNBOOK
+================================================================================
+
+1. Provision VPC + EKS (1.31)
+   cd terraform/method2-aws-eks
+   terraform init
+   terraform validate
+   terraform plan
+   terraform apply -auto-approve
+
+2. Connect kubectl to EKS
+   aws eks update-kubeconfig --region ap-south-1 --name cap02-fintech-java
+   kubectl get nodes
+
+3. Deploy Production Overlay (3 replicas + HPA + PDB + AWS ALB Ingress)
+   kubectl apply -k ../../k8s/overlays/prod
+   kubectl get ingress -n cap02-prod
+
+4. Destroy AWS Lab Resources When Done (Avoid Ongoing Charges)
+   kubectl delete -k ../../k8s/overlays/prod
+   terraform destroy -auto-approve
