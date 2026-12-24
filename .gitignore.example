@@ -1,0 +1,9 @@
+.env
+target/
+*.war
+*.class
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+.DS_Store
