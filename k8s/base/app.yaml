@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fintech-java
+  labels:
+    app: fintech-java
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fintech-java
+  template:
+    metadata:
+      labels:
+        app: fintech-java
+    spec:
+      containers:
+        - name: fintech-java
+          image: srinutechguru/cap02-fintech-java:v1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: "dev"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 12
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 25
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "192Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fintech-java
+  labels:
+    app: fintech-java
+spec:
+  type: ClusterIP
+  selector:
+    app: fintech-java
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

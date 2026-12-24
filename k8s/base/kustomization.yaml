@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+labels:
+  - includeSelectors: true
+    pairs:
+      app.kubernetes.io/part-of: cap02-fintech-java-microservices
+      owner: srinutechguru
+
+resources:
+  - app.yaml
+
+images:
+  - name: srinutechguru/cap02-fintech-java
+    newTag: v1.0.0
+
