@@ -1,0 +1,21 @@
+================================================================================
+cap02-fintech-java-microservices — JENKINS DIRECT CI/CD RUNBOOK
+================================================================================
+
+1. Required Jenkins Credentials
+   - sonarqube-token      (Secret text)       -> http://localhost:9000
+   - nexus-creds          (Username/Password) -> http://localhost:8081
+   - dockerhub-creds      (Username/Password) -> srinutechguru
+   - kind-cka-kubeconfig  (Secret file)       -> ~/.kube/config
+   - slack-webhook-url    (Secret text)       -> #srinutechguru-cicd
+
+2. Create Pipeline Job
+   - Name: cap02-fintech-java-direct
+   - Repo: https://github.com/srinutechguru/cap02-fintech-java-microservices.git
+   - Script Path: Jenkinsfile
+
+3. Pipeline Flow (12 Stages)
+   Checkout -> mvn clean package WAR -> SonarQube + Quality Gate ->
+   Nexus Maven Releases Upload + Local Tomcat (:8088) ->
+   Multi-Stage Docker Build + Trivy -> Docker Hub Push ->
+   Deploy dev -> [Manual Approval] qa -> perf -> uat -> pre-prod -> prod
